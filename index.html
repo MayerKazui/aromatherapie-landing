@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Essentia — L'aromathérapie au service de votre bien-être</title>
+<meta name="description" content="Découvrez les bienfaits de l'aromathérapie : détente, sommeil, énergie et équilibre grâce aux huiles essentielles 100% pures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sage: #7a9471;
+    --sage-dark: #5a7152;
+    --cream: #faf7f2;
+    --sand: #f0e9de;
+    --ink: #2f3a2f;
+    --ink-soft: #5c6657;
+    --gold: #c8a45c;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    color: var(--ink);
+    background: var(--cream);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  h1, h2, h3, .serif {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    line-height: 1.15;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ---------- Navigation ---------- */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(250, 247, 242, 0.9);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(122, 148, 113, 0.15);
+  }
+
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 68px;
+  }
+
+  .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--sage-dark);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+  }
+
+  .logo span { color: var(--gold); }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--sage-dark); }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse at 80% 20%, rgba(200, 164, 92, 0.12), transparent 55%),
+      radial-gradient(ellipse at 10% 85%, rgba(122, 148, 113, 0.15), transparent 50%),
+      var(--cream);
+    padding: 120px 0 80px;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .eyebrow {
+    display: inline-block;
+    font-size: 0.78rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.6rem, 6vw, 4.4rem);
+    margin-bottom: 24px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--sage-dark);
+  }
+
+  .hero p.lead {
+    font-size: 1.15rem;
+    color: var(--ink-soft);
+    max-width: 480px;
+    margin-bottom: 36px;
+  }
+
+  .cta-row {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 15px 34px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+  }
+
+  .btn-primary {
+    background: var(--sage-dark);
+    color: var(--white);
+    box-shadow: 0 8px 24px rgba(90, 113, 82, 0.3);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    background: var(--sage);
+  }
+
+  .btn-ghost {
+    color: var(--sage-dark);
+    border: 1.5px solid rgba(122, 148, 113, 0.4);
+  }
+
+  .btn-ghost:hover {
+    background: rgba(122, 148, 113, 0.08);
+  }
+
+  .hero-visual {
+    position: relative;
+    display: flex;
+    justify-content: center;
+  }
+
+  .circle-art {
+    width: min(420px, 80vw);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 35% 30%, rgba(255,255,255,0.7), transparent 40%),
+      radial-gradient(circle at 70% 75%, rgba(200, 164, 92, 0.35), transparent 55%),
+      linear-gradient(135deg, #dfe8d8, #b9c9ae 55%, #8fa887);
+    box-shadow: 0 30px 80px rgba(90, 113, 82, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .circle-art::before {
+    content: "";
+    position: absolute;
+    inset: -22px;
+    border-radius: 50%;
+    border: 1px dashed rgba(122, 148, 113, 0.4);
+    animation: spin 60s linear infinite;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .leaf {
+    font-size: 5.5rem;
+    filter: drop-shadow(0 12px 24px rgba(47, 58, 47, 0.25));
+  }
+
+  .hero-badge {
+    position: absolute;
+    bottom: 8%;
+    left: -4%;
+    background: var(--white);
+    border-radius: 16px;
+    padding: 14px 22px;
+    box-shadow: 0 12px 32px rgba(47, 58, 47, 0.12);
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .hero-badge strong { font-size: 1.1rem; color: var(--sage-dark); }
+
+  /* ---------- Sections ---------- */
+  section { padding: 96px 0; }
+
+  .section-head {
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto 60px;
+  }
+
+  .section-head h2 {
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    margin-bottom: 16px;
+  }
+
+  .section-head p { color: var(--ink-soft); }
+
+  /* ---------- Benefits ---------- */
+  .benefits {
+    background: var(--white);
+  }
+
+  .benefit-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 28px;
+  }
+
+  .benefit-card {
+    background: var(--cream);
+    border-radius: 20px;
+    padding: 36px 28px;
+    text-align: center;
+    transition: transform 0.25s, box-shadow 0.25s;
+    border: 1px solid rgba(122, 148, 113, 0.12);
+  }
+
+  .benefit-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 40px rgba(90, 113, 82, 0.14);
+  }
+
+  .benefit-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #e7eede, #d3e0c9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+  }
+
+  .benefit-card h3 {
+    font-size: 1.45rem;
+    margin-bottom: 10px;
+  }
+
+  .benefit-card p {
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+  }
+
+  /* ---------- Oils / essences ---------- */
+  .oils { background: var(--sand); }
+
+  .oil-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 24px;
+  }
+
+  .oil-card {
+    background: var(--white);
+    border-radius: 18px;
+    overflow: hidden;
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+
+  .oil-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 36px rgba(47, 58, 47, 0.12);
+  }
+
+  .oil-top {
+    height: 110px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.6rem;
+  }
+
+  .oil-body { padding: 22px 24px 26px; }
+
+  .oil-body h3 { font-size: 1.4rem; margin-bottom: 6px; }
+
+  .oil-body .latin {
+    font-style: italic;
+    font-size: 0.85rem;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 10px;
+  }
+
+  .oil-body p { font-size: 0.9rem; color: var(--ink-soft); }
+
+  /* ---------- Ritual / steps ---------- */
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    counter-reset: step;
+  }
+
+  .step {
+    position: relative;
+    padding-top: 24px;
+  }
+
+  .step::before {
+    counter-increment: step;
+    content: "0" counter(step);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    color: rgba(122, 148, 113, 0.35);
+    display: block;
+    line-height: 1;
+    margin-bottom: 14px;
+  }
+
+  .step h3 { font-size: 1.4rem; margin-bottom: 10px; }
+
+  .step p { color: var(--ink-soft); font-size: 0.95rem; }
+
+  /* ---------- Testimonials ---------- */
+  .testimonials { background: var(--white); }
+
+  .quote-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 28px;
+  }
+
+  blockquote {
+    background: var(--cream);
+    border-radius: 20px;
+    padding: 34px 30px;
+    border-left: 3px solid var(--gold);
+  }
+
+  blockquote p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-style: italic;
+    margin-bottom: 18px;
+  }
+
+  blockquote footer {
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    font-weight: 500;
+  }
+
+  /* ---------- Safety note ---------- */
+  .safety {
+    background: linear-gradient(135deg, #2f3a2f, #42513c);
+    color: #eef2ea;
+    text-align: center;
+    border-radius: 28px;
+    padding: 56px 40px;
+    margin: 0 24px;
+  }
+
+  .safety h2 { font-size: clamp(1.8rem, 3.5vw, 2.4rem); margin-bottom: 16px; }
+
+  .safety p {
+    max-width: 620px;
+    margin: 0 auto;
+    color: rgba(238, 242, 234, 0.8);
+    font-size: 0.95rem;
+  }
+
+  /* ---------- Final CTA ---------- */
+  .final-cta { text-align: center; }
+
+  .final-cta h2 {
+    font-size: clamp(2.2rem, 5vw, 3.2rem);
+    margin-bottom: 18px;
+  }
+
+  .final-cta p {
+    color: var(--ink-soft);
+    max-width: 520px;
+    margin: 0 auto 34px;
+  }
+
+  /* ---------- Footer ---------- */
+  footer.site {
+    background: var(--sand);
+    padding: 40px 0;
+    text-align: center;
+    color: var(--ink-soft);
+    font-size: 0.85rem;
+  }
+
+  footer.site .logo { font-size: 1.3rem; }
+
+  /* ---------- Reveal animation ---------- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 860px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-visual { order: -1; }
+    .circle-art { width: min(300px, 70vw); }
+    .nav-links { display: none; }
+    .hero { padding-top: 100px; }
+    section { padding: 72px 0; }
+    .safety { margin: 0 16px; padding: 44px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container nav-inner">
+    <a href="#" class="logo">Essentia<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="#bienfaits">Bienfaits</a></li>
+      <li><a href="#huiles">Huiles essentielles</a></li>
+      <li><a href="#rituel">Rituel</a></li>
+      <li><a href="#avis">Avis</a></li>
+    </ul>
+    <a href="#decouvrir" class="btn btn-primary" style="padding:10px 24px;">Commencer</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">Bien-être naturel</span>
+      <h1>Retrouvez l'équilibre par la puissance des <em>plantes</em></h1>
+      <p class="lead">
+        L'aromathérapie utilise les huiles essentielles pour apaiser le corps et l'esprit :
+        mieux dormir, réduire le stress et raviver votre énergie, en douceur.
+      </p>
+      <div class="cta-row">
+        <a href="#decouvrir" class="btn btn-primary">Découvrir ma routine</a>
+        <a href="#bienfaits" class="btn btn-ghost">Les bienfaits</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="circle-art">
+        <span class="leaf">🌿</span>
+        <div class="hero-badge">
+          <strong>100%</strong> huiles essentielles pures &amp; chémotypées
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="benefits" id="bienfaits">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Pourquoi l'aromathérapie ?</span>
+      <h2>Des bienfaits qui agissent sur tout l'être</h2>
+      <p>Les molécules aromatiques agissent par voie olfactive et cutanée pour un effet global, rapide et naturel.</p>
+    </div>
+    <div class="benefit-grid">
+      <div class="benefit-card reveal">
+        <div class="benefit-icon">😌</div>
+        <h3>Apaise le stress</h3>
+        <p>La lavande et l'orange douce favorisent la détente et aident à réduire les tensions du quotidien.</p>
+      </div>
+      <div class="benefit-card reveal">
+        <div class="benefit-icon">🌙</div>
+        <h3>Améliore le sommeil</h3>
+        <p>Quelques gouttes diffusées avant le coucher préparent un sommeil plus profond et réparateur.</p>
+      </div>
+      <div class="benefit-card reveal">
+        <div class="benefit-icon">⚡</div>
+        <h3>Stimule l'énergie</h3>
+        <p>Les agrumes et la menthe poivrée réveillent la concentration et dissipent la fatigue passagère.</p>
+      </div>
+      <div class="benefit-card reveal">
+        <div class="benefit-icon">🛡️</div>
+        <h3>Soutient l'immunité</h3>
+        <p>Certaines essences purifient l'air ambiant et accompagnent les défenses naturelles de l'organisme.</p>
+      </div>
+      <div class="benefit-card reveal">
+        <div class="benefit-icon">💪</div>
+        <h3>Soulage les muscles</h3>
+        <p>En massage dilué, les huiles décontractantes apportent un confort après l'effort.</p>
+      </div>
+      <div class="benefit-card reveal">
+        <div class="benefit-icon">🧘</div>
+        <h3>Équilibre l'esprit</h3>
+        <p>Un rituel olfactif simple pour ancrer la méditation, la respiration et la pleine conscience.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="oils" id="huiles">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Les incontournables</span>
+      <h2>Quatre essences pour commencer</h2>
+      <p>Un kit minimal pour couvrir l'essentiel des besoins de la famille.</p>
+    </div>
+    <div class="oil-grid">
+      <div class="oil-card reveal">
+        <div class="oil-top" style="background:linear-gradient(135deg,#e8e3f4,#cfc4ec);">💜</div>
+        <div class="oil-body">
+          <h3>Lavande vraie</h3>
+          <span class="latin">Lavandula angustifolia</span>
+          <p>La référence apaisante : stress, sommeil agité, petites brûlures. Polyvalente et douce.</p>
+        </div>
+      </div>
+      <div class="oil-card reveal">
+        <div class="oil-top" style="background:linear-gradient(135deg,#fff2d4,#f5dd9e);">🍊</div>
+        <div class="oil-body">
+          <h3>Orange douce</h3>
+          <span class="latin">Citrus sinensis</span>
+          <p>Une note solaire qui chasse l'angoisse et illumine l'atmosphère de la maison.</p>
+        </div>
+      </div>
+      <div class="oil-card reveal">
+        <div class="oil-top" style="background:linear-gradient(135deg,#e2f1dc,#b8d8ab);">🌱</div>
+        <div class="oil-body">
+          <h3>Menthe poivrée</h3>
+          <span class="latin">Mentha × piperita</span>
+          <p>Coup de fouet instantané : concentration, digestion, fraîcheur en cas de chaleur.</p>
+        </div>
+      </div>
+      <div class="oil-card reveal">
+        <div class="oil-top" style="background:linear-gradient(135deg,#fdeee4,#f4cdae);">🌳</div>
+        <div class="oil-body">
+          <h3>Tea tree</h3>
+          <span class="latin">Melaleuca alternifolia</span>
+          <p>Le purifiant bien connu : assainit l'air et accompagne les peaux à imperfections.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="rituel">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Simple &amp; efficace</span>
+      <h2>Votre rituel en trois gestes</h2>
+    </div>
+    <div class="steps-grid">
+      <div class="step reveal">
+        <h3>Diffuser</h3>
+        <p>3 à 5 gouttes dans un diffuseur ultrasonique, 20 minutes avant de dormir ou de travailler.</p>
+      </div>
+      <div class="step reveal">
+        <h3>Diluer</h3>
+        <p>Toujours diluer dans une huile végétale avant application sur la peau : 2 gouttes pour 10 ml.</p>
+      </div>
+      <div class="step reveal">
+        <h3>Respirer</h3>
+        <p>Une goutte sur un mouchoir, trois respirations lentes : l'effet émotionnel est immédiat.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials" id="avis">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Elles &amp; ils témoignent</span>
+      <h2>Des vies apaisées, un souffle à la fois</h2>
+    </div>
+    <div class="quote-grid">
+      <blockquote class="reveal">
+        <p>« Un spray lavande sur l'oreiller et mes nuits ont changé. Je me réveille enfin reposée. »</p>
+        <footer>— Claire M., Lyon</footer>
+      </blockquote>
+      <blockquote class="reveal">
+        <p>« La menthe poivrée est devenue mon réflexe concentration au bureau. Effet immédiat. »</p>
+        <footer>— Thomas D., Nantes</footer>
+      </blockquote>
+      <blockquote class="reveal">
+        <p>« Le rituel du soir à l'orange douce a transformé notre décompression en famille. »</p>
+        <footer>— Aïcha B., Bordeaux</footer>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="safety reveal">
+    <h2>Pratiquer l'aromathérapie en toute sécurité</h2>
+    <p>
+      Les huiles essentielles sont puissantes : jamais pures sur la peau sans dilution,
+      déconseillées aux femmes enceintes, allaitantes et aux jeunes enfants sans avis médical.
+      En cas de traitement, demandez conseil à votre médecin ou pharmacien.
+    </p>
+  </div>
+</section>
+
+<section class="final-cta" id="decouvrir">
+  <div class="container">
+    <span class="eyebrow reveal">Prêt à commencer ?</span>
+    <h2 class="reveal">Offrez à votre maison son premier souffle aromatique</h2>
+    <p class="reveal">Recevez notre guide gratuit « Bien débuter en aromathérapie » et votre première synergie offerte.</p>
+    <div class="cta-row reveal" style="justify-content:center;">
+      <a href="#" class="btn btn-primary">Recevoir le guide gratuit</a>
+      <a href="#huiles" class="btn btn-ghost">Voir les huiles</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="container">
+    <a href="#" class="logo">Essentia<span>.</span></a>
+    <p style="margin-top:10px;">© 2025 Essentia — L'aromathérapie ne remplace pas un avis médical. Page de démonstration.</p>
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+</script>
+
+</body>
+</html>
