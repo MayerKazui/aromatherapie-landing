@@ -5,6 +5,78 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Essentia — L'aromathérapie au service de votre bien-être</title>
 <meta name="description" content="Découvrez les bienfaits de l'aromathérapie : détente, sommeil, énergie et équilibre grâce aux huiles essentielles 100% pures.">
+<link rel="canonical" href="https://mayerkazui.github.io/aromatherapie-landing/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Essentia">
+<meta property="og:title" content="Essentia — L'aromathérapie au service de votre bien-être">
+<meta property="og:description" content="Détente, sommeil, énergie : découvrez les bienfaits des huiles essentielles 100% pures et comment débuter l'aromathérapie en toute sécurité.">
+<meta property="og:url" content="https://mayerkazui.github.io/aromatherapie-landing/">
+<meta property="og:image" content="https://mayerkazui.github.io/aromatherapie-landing/og-image.png">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Essentia — L'aromathérapie au service de votre bien-être">
+<meta name="twitter:description" content="Détente, sommeil, énergie : découvrez les bienfaits des huiles essentielles 100% pures.">
+<meta name="twitter:image" content="https://mayerkazui.github.io/aromatherapie-landing/og-image.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "name": "Essentia",
+      "url": "https://mayerkazui.github.io/aromatherapie-landing/",
+      "description": "Guides et rituels d'aromathérapie : les bienfaits des huiles essentielles 100% pures pour la détente, le sommeil et l'énergie.",
+      "inLanguage": "fr-FR"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "L'aromathérapie est-elle sans danger ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Les huiles essentielles sont des concentrés puissants : jamais pures sur la peau sans dilution, déconseillées aux femmes enceintes, allaitantes et aux jeunes enfants sans avis médical. En cas de traitement, demandez conseil à votre médecin ou à votre pharmacien."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quelle huile essentielle pour mieux dormir ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La lavande vraie (Lavandula angustifolia) est la référence : diffusez 3 à 5 gouttes 20 minutes avant le coucher, ou déposez une goutte diluée sur l'oreiller. L'orange douce complète utilement le rituel du soir."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quelle huile essentielle choisir contre le stress ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "L'orange douce et la lavande vraie apaisent les tensions du quotidien. Quelques respirations directement au flacon ou une diffusion de 20 minutes suffisent souvent à créer une atmosphère détendue."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Comment utiliser les huiles essentielles sur la peau ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Toujours diluées : 2 gouttes d'huile essentielle pour 10 ml d'huile végétale (amande douce, jojoba). Effectuez d'abord un test dans le pli du coude et attendez 24 heures."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quel diffuseur choisir pour débuter ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Un diffuseur ultrasonique convient à la plupart des usages : silencieux, il brumise l'huile essentielle à froid et préserve ses propriétés. Diffusez par sessions de 20 minutes dans une pièce aérée."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -17,6 +89,7 @@
     --ink: #2f3a2f;
     --ink-soft: #5c6657;
     --gold: #c8a45c;
+    --gold-dark: #8a6d2f;
     --white: #ffffff;
   }
 
@@ -115,7 +188,7 @@
     font-size: 0.78rem;
     letter-spacing: 0.22em;
     text-transform: uppercase;
-    color: var(--gold);
+    color: var(--gold-dark);
     font-weight: 600;
     margin-bottom: 20px;
   }
@@ -218,6 +291,84 @@
     width: 100%;
     height: 100%;
     z-index: 1;
+    opacity: 0;
+    transition: opacity 0.9s ease;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible {
+    outline: 2.5px solid var(--sage-dark);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .nav-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.6rem;
+    line-height: 1;
+    color: var(--sage-dark);
+    cursor: pointer;
+    padding: 6px 10px;
+  }
+
+  .faq-list {
+    max-width: 760px;
+    margin: 0 auto;
+    display: grid;
+    gap: 14px;
+  }
+
+  .faq-list details {
+    background: var(--white);
+    border: 1px solid rgba(122, 148, 113, 0.15);
+    border-radius: 14px;
+    padding: 18px 24px;
+  }
+
+  .faq-list summary {
+    cursor: pointer;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--sage-dark);
+  }
+
+  .faq-list details[open] summary { margin-bottom: 10px; }
+
+  .faq-list details p {
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+  }
+
+  .lead-form {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .lead-form input {
+    padding: 14px 22px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(122, 148, 113, 0.4);
+    background: var(--white);
+    font: inherit;
+    min-width: 260px;
+  }
+
+  .form-note {
+    color: var(--sage-dark);
+    font-weight: 500;
+    margin-top: 14px;
   }
 
   .hero-badge {
@@ -336,7 +487,7 @@
   .oil-body .latin {
     font-style: italic;
     font-size: 0.85rem;
-    color: var(--gold);
+    color: var(--gold-dark);
     display: block;
     margin-bottom: 10px;
   }
@@ -461,7 +612,20 @@
     .hero-grid { grid-template-columns: 1fr; }
     .hero-visual { order: -1; }
     .circle-art { width: min(300px, 70vw); }
-    .nav-links { display: none; }
+    .nav-toggle { display: block; }
+    .nav-links {
+      display: none;
+      position: absolute;
+      top: 68px;
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      gap: 16px;
+      padding: 20px 24px 24px;
+      background: rgba(250, 247, 242, 0.98);
+      border-bottom: 1px solid rgba(122, 148, 113, 0.15);
+    }
+    .nav-links.open { display: flex; }
     .hero { padding-top: 100px; }
     section { padding: 72px 0; }
     .safety { margin: 0 16px; padding: 44px 24px; }
@@ -473,13 +637,17 @@
 <nav>
   <div class="container nav-inner">
     <a href="#" class="logo">Essentia<span>.</span></a>
-    <ul class="nav-links">
+    <ul class="nav-links" id="nav-menu">
       <li><a href="#bienfaits">Bienfaits</a></li>
-      <li><a href="#huiles">Huiles essentielles</a></li>
+      <li><a href="#fonctionnement">Fonctionnement</a></li>
+      <li><a href="#huiles">Huiles</a></li>
       <li><a href="#rituel">Rituel</a></li>
-      <li><a href="#avis">Avis</a></li>
+      <li><a href="#faq">FAQ</a></li>
     </ul>
-    <a href="#decouvrir" class="btn btn-primary" style="padding:10px 24px;">Commencer</a>
+    <div class="nav-actions">
+      <a href="#decouvrir" class="btn btn-primary" style="padding:10px 24px;">Commencer</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Ouvrir le menu">☰</button>
+    </div>
   </div>
 </nav>
 
@@ -546,6 +714,30 @@
         <div class="benefit-icon">🧘</div>
         <h3>Équilibre l'esprit</h3>
         <p>Un rituel olfactif simple pour ancrer la méditation, la respiration et la pleine conscience.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="fonctionnement">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Comprendre</span>
+      <h2>Comment fonctionne l'aromathérapie ?</h2>
+      <p>Les molécules aromatiques agissent sur l'organisme par deux portes d'entrée principales, complétées par une condition essentielle : la qualité de l'huile.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step reveal">
+        <h3>La voie olfactive : le pouvoir du nez</h3>
+        <p>Diffusée dans l'air, une huile essentielle stimule les récepteurs olfactifs reliés au système limbique, le siège des émotions. C'est pourquoi l'aromathérapie pour le stress et le sommeil agit en quelques respirations : lavande vraie, orange douce, petit grain bigarade.</p>
+      </div>
+      <div class="step reveal">
+        <h3>La voie cutanée : le massage aux huiles</h3>
+        <p>Diluée dans une huile végétale (amande douce, jojoba), l'huile essentielle traverse l'épiderme et agit en profondeur. Un massage à l'huile essentielle de lavande sur les tempes ou les poignets aide à relâcher les tensions accumulées.</p>
+      </div>
+      <div class="step reveal">
+        <h3>La qualité avant tout : huiles chémotypées</h3>
+        <p>Une huile essentielle 100% pure, naturelle et chémotypée (H.E.C.T.) garantit une composition stable et traçable. Vérifiez toujours le nom latin sur le flacon : Lavandula angustifolia n'a rien à voir avec un parfum de synthèse.</p>
       </div>
     </div>
   </div>
@@ -641,6 +833,38 @@
   </div>
 </section>
 
+<section id="faq">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Questions fréquentes</span>
+      <h2>Vos questions sur l'aromathérapie</h2>
+      <p>Les réponses essentielles pour pratiquer sereinement, en famille comme au bureau.</p>
+    </div>
+    <div class="faq-list">
+      <details class="reveal">
+        <summary>L'aromathérapie est-elle sans danger ?</summary>
+        <p>Les huiles essentielles sont des concentrés puissants : jamais pures sur la peau sans dilution, déconseillées aux femmes enceintes, allaitantes et aux jeunes enfants sans avis médical. En cas de traitement, demandez conseil à votre médecin ou à votre pharmacien.</p>
+      </details>
+      <details class="reveal">
+        <summary>Quelle huile essentielle pour mieux dormir ?</summary>
+        <p>La lavande vraie (Lavandula angustifolia) est la référence : diffusez 3 à 5 gouttes 20 minutes avant le coucher, ou déposez une goutte diluée sur l'oreiller. L'orange douce complète utilement le rituel du soir.</p>
+      </details>
+      <details class="reveal">
+        <summary>Quelle huile essentielle choisir contre le stress ?</summary>
+        <p>L'orange douce et la lavande vraie apaisent les tensions du quotidien. Quelques respirations directement au flacon ou une diffusion de 20 minutes suffisent souvent à créer une atmosphère détendue.</p>
+      </details>
+      <details class="reveal">
+        <summary>Comment utiliser les huiles essentielles sur la peau ?</summary>
+        <p>Toujours diluées : 2 gouttes d'huile essentielle pour 10 ml d'huile végétale (amande douce, jojoba). Effectuez d'abord un test dans le pli du coude et attendez 24 heures.</p>
+      </details>
+      <details class="reveal">
+        <summary>Quel diffuseur choisir pour débuter ?</summary>
+        <p>Un diffuseur ultrasonique convient à la plupart des usages : silencieux, il brumise l'huile essentielle à froid et préserve ses propriétés. Diffusez par sessions de 20 minutes dans une pièce aérée.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="safety reveal">
     <h2>Pratiquer l'aromathérapie en toute sécurité</h2>
@@ -657,8 +881,12 @@
     <span class="eyebrow reveal">Prêt à commencer ?</span>
     <h2 class="reveal">Offrez à votre maison son premier souffle aromatique</h2>
     <p class="reveal">Recevez notre guide gratuit « Bien débuter en aromathérapie » et votre première synergie offerte.</p>
-    <div class="cta-row reveal" style="justify-content:center;">
-      <a href="#" class="btn btn-primary">Recevoir le guide gratuit</a>
+    <form class="lead-form reveal" id="guide-form" novalidate>
+      <input type="email" name="email" placeholder="Votre adresse e-mail" aria-label="Votre adresse e-mail" required>
+      <button type="submit" class="btn btn-primary">Recevoir le guide gratuit</button>
+    </form>
+    <p class="form-note reveal" id="form-note" hidden>Merci ! Votre messagerie s'ouvre avec la demande pré-remplie : il ne reste qu'à envoyer.</p>
+    <div class="cta-row reveal" style="justify-content:center; margin-top: 18px;">
       <a href="#huiles" class="btn btn-ghost">Voir les huiles</a>
     </div>
   </div>
@@ -682,6 +910,38 @@
   }, { threshold: 0.12 });
 
   document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+  const navToggle = document.querySelector(".nav-toggle");
+  const navMenu = document.getElementById("nav-menu");
+  navToggle.addEventListener("click", () => {
+    const open = navMenu.classList.toggle("open");
+    navToggle.setAttribute("aria-expanded", String(open));
+    navToggle.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
+    navToggle.textContent = open ? "✕" : "☰";
+  });
+  navMenu.addEventListener("click", (e) => {
+    if (e.target.tagName === "A") {
+      navMenu.classList.remove("open");
+      navToggle.setAttribute("aria-expanded", "false");
+      navToggle.textContent = "☰";
+    }
+  });
+
+  const guideForm = document.getElementById("guide-form");
+  const formNote = document.getElementById("form-note");
+  guideForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const email = guideForm.email.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      guideForm.email.focus();
+      return;
+    }
+    const subject = encodeURIComponent("Guide gratuit « Bien débuter en aromathérapie »");
+    const body = encodeURIComponent("Bonjour,\n\nJe souhaite recevoir le guide gratuit.\nMon adresse : " + email + "\n");
+    window.location.href = "mailto:contact@essentia.example?subject=" + subject + "&body=" + body;
+    formNote.hidden = false;
+    guideForm.reset();
+  });
 </script>
 
 <script type="importmap">
@@ -692,164 +952,22 @@
   }
 }
 </script>
-<script type="module">
-import * as THREE from "three";
-import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
-
-const holder = document.querySelector(".circle-art");
-const canvas = document.getElementById("bottle-canvas");
-const fallback = document.querySelector(".leaf-fallback");
-
-function showFallback() {
-  canvas.remove();
-  fallback.style.display = "block";
-}
-
-try {
-  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-
-  const scene = new THREE.Scene();
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-
-  const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 50);
-  camera.position.set(0, 1.5, 7.6);
-  camera.lookAt(0, 0, 0);
-
-  scene.add(new THREE.AmbientLight(0xfff8ee, 0.35));
-
-  const key = new THREE.DirectionalLight(0xfff2dd, 2.4);
-  key.position.set(4, 6, 4);
-  scene.add(key);
-
-  const fill = new THREE.DirectionalLight(0xdfe8ff, 0.9);
-  fill.position.set(-4, 2, -3);
-  scene.add(fill);
-
-  const glass = new THREE.MeshPhysicalMaterial({
-    color: 0x9c5411,
-    roughness: 0.06,
-    metalness: 0,
-    transmission: 0.9,
-    thickness: 0.8,
-    ior: 1.5,
-    clearcoat: 1,
-    clearcoatRoughness: 0.06,
-    side: THREE.DoubleSide
-  });
-
-  const capMat = new THREE.MeshStandardMaterial({
-    color: 0x1c1c1c,
-    roughness: 0.35,
-    metalness: 0.4
-  });
-
-  const bulbMat = new THREE.MeshStandardMaterial({
-    color: 0x242424,
-    roughness: 0.7
-  });
-
-  function makeLabelTexture() {
-    const c = document.createElement("canvas");
-    c.width = 1024;
-    c.height = 512;
-    const ctx = c.getContext("2d");
-    ctx.fillStyle = "#f7f1e6";
-    ctx.fillRect(0, 0, c.width, c.height);
-    ctx.strokeStyle = "#c8a45c";
-    ctx.lineWidth = 6;
-    ctx.strokeRect(60, 60, c.width - 120, c.height - 120);
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillStyle = "#5a7152";
-    ctx.font = "600 88px Georgia, serif";
-    ctx.fillText("ESSENTIA", c.width / 2, 170);
-    ctx.fillStyle = "#c8a45c";
-    ctx.font = "italic 44px Georgia, serif";
-    ctx.fillText("Huile essentielle", c.width / 2, 260);
-    ctx.fillStyle = "#2f3a2f";
-    ctx.font = "500 58px Georgia, serif";
-    ctx.fillText("Lavande vraie", c.width / 2, 340);
-    ctx.fillStyle = "#5c6657";
-    ctx.font = "28px Georgia, serif";
-    ctx.fillText("100% pure & naturelle — 10 ml", c.width / 2, 410);
-    const tex = new THREE.CanvasTexture(c);
-    tex.colorSpace = THREE.SRGBColorSpace;
-    tex.anisotropy = 8;
-    return tex;
-  }
-
-  const labelMat = new THREE.MeshStandardMaterial({
-    map: makeLabelTexture(),
-    roughness: 0.85,
-    side: THREE.DoubleSide
-  });
-
-  const bottle = new THREE.Group();
-
-  const profile = [
-    [0.0, 0.0],
-    [0.55, 0.0],
-    [0.68, 0.04],
-    [0.74, 0.14],
-    [0.75, 0.35],
-    [0.75, 1.35],
-    [0.72, 1.58],
-    [0.55, 1.82],
-    [0.32, 1.96],
-    [0.22, 2.06],
-    [0.2, 2.2],
-    [0.2, 2.5]
-  ].map(([x, y]) => new THREE.Vector2(x, y));
-
-  const body = new THREE.Mesh(new THREE.LatheGeometry(profile, 72), glass);
-  bottle.add(body);
-
-  const label = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.756, 0.756, 0.72, 72, 1, true),
-    labelMat
-  );
-  label.position.y = 0.85;
-  bottle.add(label);
-
-  const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.29, 0.29, 0.42, 48), capMat);
-  cap.position.y = 2.71;
-  bottle.add(cap);
-
-  const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.24, 32, 24), bulbMat);
-  bulb.scale.set(1, 1.15, 1);
-  bulb.position.y = 3.03;
-  bottle.add(bulb);
-
-  bottle.position.y = -1.65;
-  scene.add(bottle);
-
-  function resize() {
-    const w = holder.clientWidth || 1;
-    const h = holder.clientHeight || 1;
-    renderer.setSize(w, h, false);
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
-  }
-
-  new ResizeObserver(resize).observe(holder);
-  resize();
-
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const spinSpeed = reduceMotion ? 0.0015 : 0.008;
-  const clock = new THREE.Clock();
-
-  renderer.setAnimationLoop(() => {
-    const t = clock.getElapsedTime();
-    bottle.rotation.y += spinSpeed;
-    bottle.position.y = -1.65 + Math.sin(t * 1.2) * 0.05;
-    renderer.render(scene, camera);
-  });
-} catch (err) {
-  showFallback();
-}
+<script>
+  (function () {
+    function load() {
+      var s = document.createElement("script");
+      s.type = "module";
+      s.src = "bottle3d.js";
+      document.body.appendChild(s);
+    }
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      window.addEventListener("load", function () { setTimeout(load, 800); });
+    } else if ("requestIdleCallback" in window) {
+      window.addEventListener("load", function () { requestIdleCallback(load, { timeout: 2500 }); });
+    } else {
+      window.addEventListener("load", function () { setTimeout(load, 300); });
+    }
+  })();
 </script>
 
 </body>
